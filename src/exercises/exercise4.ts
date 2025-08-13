@@ -1,7 +1,4 @@
- // Ejercicio 4: Clase Cuenta
-// Encapsulamiento y validaciones en métodos.
-
-class Cuenta {
+export class Cuenta {
   private nombre: string;
   private cantidad: number;
   private tipoCuenta: string;
@@ -14,39 +11,29 @@ class Cuenta {
     this.numeroCuenta = numeroCuenta;
   }
 
-  // Depositar con validación
-  public depositar(cantidad: number): void {
-    if (cantidad < 5) {
-      console.log("El valor a depositar debe ser mayor a $5.00");
+  public depositar(valor: number): string {
+    if (valor < 5) {
+      return "El valor a depositar debe ser mayor a $5.00";
     } else {
-      this.cantidad += cantidad;
-      console.log(`Se ha depositado correctamente $${cantidad}. Saldo actual: $${this.cantidad}`);
+      this.cantidad += valor;
+      return `Se ha depositado correctamente $${valor}. Saldo actual: $${this.cantidad}`;
     }
   }
 
-  // Retirar con validaciones
-  public retirar(valor: number): void {
+  public retirar(valor: number): string {
     if (valor < 5) {
-      console.log("El valor a retirar debe ser mayor a $5.00");
+      return "El valor a retirar debe ser mayor a $5.00";
     } else if (this.cantidad < valor) {
-      console.log("No hay suficiente saldo en la cuenta");
+      return "No hay nada en la cuenta";
     } else {
       this.cantidad -= valor;
-      console.log(`Se ha retirado $${valor}. Saldo actual: $${this.cantidad}`);
+      return `Se ha retirado $${valor}. Saldo actual: $${this.cantidad}`;
     }
   }
 
-  // Mostrar datos
   public mostrarDatos(): void {
     console.log(`Nombre: ${this.nombre}`);
     console.log(`Tipo de cuenta: ${this.tipoCuenta}`);
     console.log(`Número de cuenta: ${this.numeroCuenta}`);
-    console.log(`Saldo: $${this.cantidad}`);
   }
 }
-
-// Prueba simple
-const cuenta = new Cuenta("Juan Pérez", 100, "Ahorros", "123456789");
-cuenta.mostrarDatos();
-cuenta.depositar(10);
-cuenta.retirar(20);

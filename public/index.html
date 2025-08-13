@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Guía de POO con TypeScript</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Guía de Programación Orientada a Objetos con TypeScript</h1>
+  </header>
+
+  <main>
+    <div id="menu" class="menu">
+      <h2>Menú de Ejercicios</h2>
+      <button onclick="showEjercicio(1)">Ejercicio 1: Cabecera Página</button>
+      <button onclick="showEjercicio(2)">Ejercicio 2: Calculadora</button>
+      <button onclick="showEjercicio(3)">Ejercicio 3: Canción</button>
+      <button onclick="showEjercicio(4)">Ejercicio 4: Cuenta</button>
+      <button onclick="showEjercicio(5)">Ejercicio 5: Empleado</button>
+    </div>
+
+    <div id="ejercicio1" class="ejercicio" style="display: none;">
+      <h2>Ejercicio 1: Cabecera Página</h2>
+      <div class="form-group">
+        <label for="titulo1">Título:</label>
+        <input type="text" id="titulo1" placeholder="Título (ej. Mi Página)" value="Mi Página">
+      </div>
+      <div class="form-group">
+        <label for="color1">Color:</label>
+        <select id="color1">
+          <option value="blue">Azul</option>
+          <option value="pink">Rosado</option>
+          <option value="yellow">Amarillo</option>
+          <option value="green">Verde</option>
+          <option value="red">Rojo</option>
+          <option value="black">Negro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fuente1">Fuente:</label>
+        <select id="fuente1">
+          <option value="Arial">Arial</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Comic Sans MS">Comic Sans MS</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="alineacion1">Alineación:</label>
+        <select id="alineacion1">
+          <option value="izquierda">Izquierda</option>
+          <option value="centrado" selected>Centrado</option>
+          <option value="derecha">Derecha</option>
+        </select>
+      </div>
+      <button onclick="runEjercicio1()">Ejecutar</button>
+      <div id="resultado1" class="resultado"></div>
+      <button class="back-button" onclick="backToMenu()">Volver al Menú</button>
+    </div>
+
+    <div id="ejercicio2" class="ejercicio" style="display: none;">
+      <h2>Ejercicio 2: Calculadora</h2>
+      <div class="calculator">
+        <div class="form-group">
+          <label for="num1">Número 1:</label>
+          <input type="number" id="num1" placeholder="Número 1" value="5">
+        </div>
+        <div class="form-group">
+          <label for="num2">Número 2:</label>
+          <input type="number" id="num2" placeholder="Número 2" value="3">
+        </div>
+        <div class="calculator-buttons">
+          <button onclick="runEjercicio2('sumar')">+</button>
+          <button onclick="runEjercicio2('restar')">−</button>
+          <button onclick="runEjercicio2('multiplicar')">×</button>
+          <button onclick="runEjercicio2('dividir')">÷</button>
+          <button onclick="runEjercicio2('potencia')">xⁿ</button>
+          <button onclick="runEjercicio2('factorial')">n!</button>
+          <button onclick="limpiarCalculadora()">Limpiar</button>
+        </div>
+        <div id="resultado2" class="resultado"></div>
+        <button class="back-button" onclick="backToMenu()">Volver al Menú</button>
+      </div>
+    </div>
+
+    <div id="ejercicio3" class="ejercicio" style="display: none;">
+      <h2>Ejercicio 3: Canción</h2>
+      <div class="song-container">
+        <div class="form-group">
+          <label for="titulo3">Título:</label>
+          <input type="text" id="titulo3" placeholder="Título (ej. Bohemian Rhapsody)" value="Bohemian Rhapsody">
+        </div>
+        <div class="form-group">
+          <label for="genero3">Género:</label>
+          <input type="text" id="genero3" placeholder="Género (ej. Rock)" value="Rock">
+        </div>
+        <div class="form-group">
+          <label for="autor3">Autor:</label>
+          <input type="text" id="autor3" placeholder="Autor (ej. Queen)" value="Queen">
+        </div>
+        <button onclick="runEjercicio3()">Ejecutar</button>
+        <div id="resultado3" class="resultado"></div>
+        <button class="back-button" onclick="backToMenu()">Volver al Menú</button>
+      </div>
+    </div>
+
+    <div id="ejercicio4" class="ejercicio" style="display: none;">
+      <h2>Ejercicio 4: Cuenta</h2>
+      <div class="form-group">
+        <label for="nombre4">Nombre:</label>
+        <input type="text" id="nombre4" placeholder="Nombre (ej. Juan Pérez)" value="Juan Pérez">
+      </div>
+      <div class="form-group">
+        <label for="cantidad4">Cantidad inicial ($):</label>
+        <input type="number" id="cantidad4" placeholder="Cantidad inicial (ej. 100)" value="100">
+      </div>
+      <div class="form-group">
+        <label for="tipo4">Tipo de cuenta:</label>
+        <input type="text" id="tipo4" placeholder="Tipo de cuenta (ej. Ahorros)" value="Ahorros">
+      </div>
+      <div class="form-group">
+        <label for="numero4">Número de cuenta:</label>
+        <input type="text" id="numero4" placeholder="Número de cuenta (ej. 123456789)" value="123456789">
+      </div>
+      <div class="form-group">
+        <label for="deposito4">Cantidad a depositar ($):</label>
+        <input type="number" id="deposito4" placeholder="Cantidad a depositar" value="10">
+      </div>
+      <div class="form-group">
+        <label for="retiro4">Cantidad a retirar ($):</label>
+        <input type="number" id="retiro4" placeholder="Cantidad a retirar" value="20">
+      </div>
+      <button onclick="runEjercicio4()">Ejecutar</button>
+      <div id="resultado4" class="resultado"></div>
+      <button class="back-button" onclick="backToMenu()">Volver al Menú</button>
+    </div>
+
+    <div id="ejercicio5" class="ejercicio" style="display: none;">
+      <h2>Ejercicio 5: Empleado</h2>
+      <div class="form-group">
+        <label for="nombre5">Nombre:</label>
+        <input type="text" id="nombre5" placeholder="Nombre (ej. Ana)" value="Ana">
+      </div>
+      <div class="form-group">
+        <label for="apellido5">Apellido:</label>
+        <input type="text" id="apellido5" placeholder="Apellido (ej. Gómez)" value="Gómez">
+      </div>
+      <div class="form-group">
+        <label for="direccion5">Dirección:</label>
+        <input type="text" id="direccion5" placeholder="Dirección (ej. Calle 123)" value="Calle 123">
+      </div>
+      <div class="form-group">
+        <label for="telefono5">Teléfono:</label>
+        <input type="text" id="telefono5" placeholder="Teléfono (ej. 555-1234)" value="555-1234">
+      </div>
+      <div class="form-group">
+        <label for="edad5">Edad:</label>
+        <input type="number" id="edad5" placeholder="Edad (ej. 25)" value="25">
+      </div>
+      <div class="form-group">
+        <label for="sueldo5">Sueldo inicial ($):</label>
+        <input type="number" id="sueldo5" placeholder="Sueldo inicial (ej. 1500)" value="1500">
+      </div>
+      <div class="form-group">
+        <label for="nuevoSueldo5">Nuevo sueldo ($):</label>
+        <input type="number" id="nuevoSueldo5" placeholder="Nuevo sueldo (ej. 2000)" value="2000">
+      </div>
+      <button onclick="runEjercicio5()">Ejecutar</button>
+      <div id="resultado5" class="resultado"></div>
+      <button class="back-button" onclick="backToMenu()">Volver al Menú</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>Actividad 5 - Kodigo - 2025</p>
+  </footer>
+
+  <script type="module" src="./scripts.js"></script>
+</body>
+</html>
